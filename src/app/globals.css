@@ -1,0 +1,424 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* =========================================================
+   JASPER.AI CUSTOM FONTS
+   ========================================================= */
+
+@font-face {
+  font-family: "ABC ROM";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1bb4c3114f43c7773d_ABC%20ROM%20-%20Regular.woff2") format("woff2"),
+       url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b7d3d4344d34f17fa_ABC%20ROM%20-%20Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC ROM";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b9bf5c756898300bd_ABC%20ROM%20-%20Book.woff2") format("woff2"),
+       url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b1cee1884a2d19320_ABC%20ROM%20-%20Book.woff") format("woff");
+  font-weight: 450;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC ROM";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b5b46e544920b120b_ABC%20ROM%20-%20Medium.woff2") format("woff2"),
+       url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1bee1b984e7f43dad7_ABC%20ROM%20-%20Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC ROM";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b81991652a5490b89_ABC%20ROM%20-%20Bold.woff2") format("woff2"),
+       url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b1b1cb01796ef29ee_ABC%20ROM%20-%20Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC ROM";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b5b46e544920b1218_ABC%20ROM%20-%20Regular%20Italic.woff2") format("woff2"),
+       url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e6f1b14e9b0b83c7833a4_ABC%20ROM%20-%20Regular%20Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC ROM Mono";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e7224138b8d02bcc4f364_ABCROMMono-Book.woff2") format("woff2"),
+       url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e7224ff3fd20da997788f_ABCROMMono-Book.woff") format("woff");
+  font-weight: 450;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Feature";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e72729f546840cd17798a_FeatureHeadline-Upright-VF_wght_wdth_opsz.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Feature";
+  src: url("https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/680e72724948de7118957fe7_FeatureHeadline-Italic-VF_wght_wdth_opsz.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* =========================================================
+   JASPER.AI COLOR SWATCHES
+   ========================================================= */
+
+:root {
+  /* Flame palette (primary CTA) */
+  --swatch--flame-100: #fffdfc;
+  --swatch--flame-200: #fff7f5;
+  --swatch--flame-300: #ffe8e2;
+  --swatch--flame-400: #ffb3a3;
+  --swatch--flame-500: #fa7560;
+  --swatch--flame-600: #fa4028;
+  --swatch--flame-700: #801a10;
+  --swatch--flame-800: #410d07;
+
+  /* Blue palette (brand / dark backgrounds) */
+  --swatch--blue-200: #e4f4ff;
+  --swatch--blue-300: #ceebff;
+  --swatch--blue-400: #81cbff;
+  --swatch--blue-500: #0095ff;
+  --swatch--blue-600: #0043d3;
+  --swatch--blue-700: #0011a7;
+  --swatch--blue-800: #00063d;
+
+  /* Light */
+  --swatch--light-100: #ffffff;
+  --swatch--light-200: #f2f2f3;
+
+  /* Dark / Grays */
+  --swatch--dark-50: #f9f9f9;
+  --swatch--dark-100: #f2f2f3;
+  --swatch--dark-200: #e0e0e1;
+  --swatch--dark-300: #cfcfd0;
+  --swatch--dark-400: #bbbabc;
+  --swatch--dark-500: #9b9b9b;
+  --swatch--dark-600: #7d7d7e;
+  --swatch--dark-700: #5e5d5f;
+  --swatch--dark-800: #515052;
+  --swatch--dark-900: #262627;
+
+  /* Green */
+  --swatch--green-500: #96ff6f;
+  --swatch--green-600: #45ff00;
+
+  /* Yellow */
+  --swatch--yellow-400: #fffdd9;
+  --swatch--yellow-700: #fff133;
+
+  /* Violet */
+  --swatch--violet-600: #7c5ac4;
+
+  /* Pink */
+  --swatch--pink-700: #ff66cc;
+
+  --swatch--transparent: transparent;
+  --swatch--brand-text: var(--swatch--blue-800);
+}
+
+/* =========================================================
+   JASPER.AI DESIGN TOKENS
+   ========================================================= */
+
+:root {
+  /* Typography */
+  --_typography---font--primary-family: "ABC ROM", Arial, sans-serif;
+  --_typography---font--secondary-family: Feature, Georgia, serif;
+  --_typography---font--mono-family: "ABC ROM Mono", "Courier New", monospace;
+  --_typography---font--primary-regular: 450;
+  --_typography---font--primary-medium: 500;
+  --_typography---font--secondary-regular: 450;
+  --_typography---font--secondary-thin: 400;
+
+  /* Typography scale (fluid) */
+  --_typography---font-size--display: clamp(2.5rem, 1.5284474445515912rem + 3.857280617164899vw, 5rem);
+  --_typography---font-size--h1: clamp(2.375rem, 1.9863789778206364rem + 1.5429122468659595vw, 3.375rem);
+  --_typography---font-size--h2: 2.375rem;
+  --_typography---font-size--h3: 1.75rem;
+  --_typography---font-size--h4: 1.5rem;
+  --_typography---font-size--h5: 1.25rem;
+  --_typography---font-size--h6: 1rem;
+  --_typography---font-size--text-large: 1.125rem;
+  --_typography---font-size--text-main: 1rem;
+  --_typography---font-size--text-small: 0.875rem;
+  --_typography---font-size--text-tiny: 0.75rem;
+
+  /* Line heights */
+  --_typography---line-height--1: 1;
+  --_typography---line-height--1-05: 1.05;
+  --_typography---line-height--1-1: 1.1;
+  --_typography---line-height--1-2: 1.2;
+  --_typography---line-height--1-3: 1.3;
+  --_typography---line-height--1-4: 1.4;
+
+  /* Letter spacing */
+  --_typography---letter-spacing--0em: 0em;
+  --_typography---letter-spacing--0-01em: -0.01em;
+  --_typography---letter-spacing--0-02em: -0.02em;
+  --_typography---letter-spacing--0-03em: -0.03em;
+
+  /* Spacing scale */
+  --_spacing---space--1: 0.5rem;
+  --_spacing---space--2: 0.75rem;
+  --_spacing---space--3: 1rem;
+  --_spacing---space--3-5: 1.25rem;
+  --_spacing---space--4: 1.5rem;
+  --_spacing---space--5: 2rem;
+  --_spacing---space--6: clamp(2rem, 1.8056894889103183rem + 0.7714561234329798vw, 2.5rem);
+  --_spacing---space--7: 3rem;
+  --_spacing---space--8: 4rem;
+  --_spacing---space--9: 5rem;
+
+  /* Section spacing */
+  --_spacing---section-space--xsmall: 5rem;
+  --_spacing---section-space--small: clamp(3rem, 2.142857142857143rem + 4.285714285714286vw, 6rem);
+  --_spacing---section-space--main: clamp(4rem, 3.142857142857143rem + 4.285714285714286vw, 7rem);
+  --_spacing---section-space--large: clamp(7rem, 5.785714285714286rem + 6.071428571428571vw, 11.25rem);
+  --_spacing---section-space--page-top: clamp(6.25rem, 5.535714285714286rem + 3.571428571428571vw, 8.75rem);
+
+  /* Container / gutter */
+  --site--margin: clamp(1.25rem, 0.27844744455159115rem + 3.857280617164899vw, 3.75rem);
+  --site--gutter: 1rem;
+
+  /* Border radius */
+  --radius--small: 0.5rem;
+  --radius--main: 1rem;
+  --radius--round: 100vw;
+
+  /* Border width */
+  --border-width--main: 0.0625rem;
+
+  /* Semantic theme tokens */
+  --_theme---background: var(--swatch--light-100);
+  --_theme---background-secondary: var(--swatch--light-200);
+  --_theme---text: var(--swatch--brand-text);
+  --_theme---border: var(--swatch--blue-800);
+
+  --_theme---button-primary--background: var(--swatch--flame-600);
+  --_theme---button-primary--background-hover: var(--swatch--flame-700);
+  --_theme---button-primary--text: var(--swatch--light-100);
+  --_theme---button-secondary--background: transparent;
+  --_theme---button-secondary--border: var(--swatch--blue-800);
+  --_theme---button-secondary--text: var(--swatch--blue-800);
+  --_theme---button-tertiary--background: var(--swatch--blue-800);
+  --_theme---button-tertiary--text: var(--swatch--light-100);
+
+  /* shadcn token mappings */
+  --background: #ffffff;
+  --foreground: #00063d;
+  --card: #ffffff;
+  --card-foreground: #00063d;
+  --popover: #ffffff;
+  --popover-foreground: #00063d;
+  --primary: #fa4028;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f3;
+  --secondary-foreground: #00063d;
+  --muted: #f2f2f3;
+  --muted-foreground: #7d7d7e;
+  --accent: #f2f2f3;
+  --accent-foreground: #00063d;
+  --destructive: #fa4028;
+  --border: #e0e0e1;
+  --input: #e0e0e1;
+  --ring: #fa4028;
+  --radius: 1rem;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "ABC ROM", Arial, sans-serif;
+  --font-serif: Feature, Georgia, serif;
+  --font-mono: "ABC ROM Mono", "Courier New", monospace;
+  --font-heading: Feature, Georgia, serif;
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-sm: var(--radius--small);
+  --radius-md: var(--radius--main);
+  --radius-lg: var(--radius--main);
+  --radius-xl: calc(var(--radius--main) * 1.5);
+  --radius-2xl: calc(var(--radius--main) * 2);
+}
+
+/* =========================================================
+   GLOBAL BASE STYLES
+   ========================================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--_typography---font--primary-family);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--swatch--blue-800);
+    background-color: var(--swatch--light-100);
+    --is-variable-font: 0;
+  }
+
+  body {
+    font-family: var(--_typography---font--primary-family);
+    font-weight: var(--_typography---font--primary-regular);
+    font-size: var(--_typography---font-size--text-main);
+    line-height: var(--_typography---line-height--1-4);
+    letter-spacing: var(--_typography---letter-spacing--0-01em);
+    color: var(--swatch--blue-800);
+    background-color: var(--swatch--light-100);
+    overflow-x: hidden;
+  }
+
+  /* Selection colors */
+  ::selection {
+    background-color: var(--swatch--flame-600);
+    color: var(--swatch--light-100);
+  }
+}
+
+/* =========================================================
+   SCROLLBAR HIDING
+   ========================================================= */
+
+.u-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.u-hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   MARQUEE ANIMATION
+   ========================================================= */
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* =========================================================
+   CARD HOVER EFFECTS
+   ========================================================= */
+
+.g-card-img {
+  transition: transform 50ms ease;
+  transform: rotate(0deg) scale(1);
+}
+
+.g-card-wrap:hover .g-card-img {
+  transform: scale(1.05) rotate(var(--rotation, 0deg));
+}
+
+/* =========================================================
+   TEXT ANIMATION UTILITIES
+   ========================================================= */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease forwards;
+}
+
+.animate-fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; animation-fill-mode: forwards; }
+.animate-fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; animation-fill-mode: forwards; }
+.animate-fade-up-delay-3 { animation-delay: 0.3s; opacity: 0; animation-fill-mode: forwards; }
+
+/* =========================================================
+   CHAT ANIMATIONS (ProductShowcaseSection)
+   ========================================================= */
+
+@keyframes thinking-dot {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) translateY(0); }
+  40%       { opacity: 1;    transform: scale(1)    translateY(-3px); }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat-msg-in {
+  animation: msg-in 0.22s ease-out both;
+}
+
+.chat-thinking-dot {
+  animation: thinking-dot 1.3s ease-in-out infinite;
+}
+
+.chat-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  background: #fa4028;
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: cursor-blink 0.75s ease-in-out infinite;
+}
+
+/* =========================================================
+   CONTAINER UTILITY
+   ========================================================= */
+
+.jasper-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--site--margin);
+  padding-right: var(--site--margin);
+}
